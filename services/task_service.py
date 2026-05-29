@@ -7,6 +7,7 @@ STORAGE_PATH = Path("storage/tasks.json")
 
 
 def load_tasks():
+    """Load tasks from JSON storage."""
     if not STORAGE_PATH.exists():
         return []
 
@@ -21,6 +22,7 @@ def load_tasks():
 
 
 def save_tasks(tasks):
+    """Save tasks to JSON storage."""
     STORAGE_PATH.parent.mkdir(exist_ok=True)
 
     with open(STORAGE_PATH, "w", encoding="utf-8") as file:
@@ -33,6 +35,7 @@ def save_tasks(tasks):
 
 
 def add_task(text):
+    """Create and save a new task."""
     tasks = load_tasks()
 
     task = Task(
@@ -47,15 +50,18 @@ def add_task(text):
 
 
 def get_tasks():
+    """Return all saved tasks."""
     return load_tasks()
 
 
 def reindex_tasks(tasks):
+    """Update task IDs after deleting a task."""
     for index, task in enumerate(tasks, start=1):
         task.task_id = index
 
 
 def delete_task(task_number):
+    """Delete task by number."""
     tasks = load_tasks()
 
     if task_number < 1 or task_number > len(tasks):

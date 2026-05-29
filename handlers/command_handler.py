@@ -2,12 +2,13 @@ from services.task_service import add_task, delete_task, get_tasks
 
 
 def start():
+    """Show welcome message."""
     print("Welcome to StudyTaskBot.")
 
 
 def show_help():
-    print(
-        """
+    """Show list of available commands."""
+    print("""
 Available commands:
 start
 help
@@ -15,11 +16,11 @@ add
 tasks
 delete
 exit
-"""
-    )
+""")
 
 
 def add_new_task():
+    """Create a new task."""
     task_text = input("Enter task: ").strip()
 
     if not task_text:
@@ -31,6 +32,7 @@ def add_new_task():
 
 
 def show_tasks():
+    """Show all tasks."""
     tasks = get_tasks()
 
     if not tasks:
@@ -42,6 +44,7 @@ def show_tasks():
 
 
 def remove_task():
+    """Delete task by number."""
     task_number = input("Enter task number: ").strip()
 
     if not task_number.isdigit():
@@ -66,6 +69,7 @@ COMMANDS = {
 
 
 def handle_command(command):
+    """Handle user command."""
     action = COMMANDS.get(command)
 
     if action:
